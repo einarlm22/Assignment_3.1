@@ -1,0 +1,49 @@
+@startuml coolhot
+title Cooler/Heater
+
+<style>
+.foo {
+    state,stateBody {
+        BackGroundColor lightblue;
+    }
+}
+</style>
+hide empty description
+skinparam linetype ortho
+left to right direction
+skinparam state {
+    BackgroundColor LightBlue
+    BorderColor Black
+}
+skinparam state<<ghost>> {
+  BackgroundColor transparent
+  BorderColor transparent
+  FontColor transparent
+}
+skinparam note {
+  BackgroundColor transparent
+  BorderColor transparent
+  Padding 0
+}
+
+[*] -r-> Idle
+
+state Cooling <<foo>> {
+    state Startup <<ghost>>
+    state Ready <<ghost>>
+
+}
+Idle -d-> Cooling : \t\t too hot
+note left on link : too cold
+Idle -u-> Heating
+Cooling --> Idle : ok
+Cooling -u-> Failure : \rfailure
+Failure -l-> Idle : \lfailure cleared
+Heating -d-> Idle : ok
+Heating -r-> Failure : \rfailure
+Heating : entry / Startup
+Heating : exit / shutDown
+Failure : entry / start alarm
+Failure : exit / stop alarm
+@enduml
+
